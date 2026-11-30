@@ -6,7 +6,7 @@ Sito ufficiale del FC CDS. Statico (HTML, CSS, JS), ospitato su Cloudflare Pages
 Si modifica **solo** `public/data/dati.js`:
 1. `prossimaPartita` – data, avversario, campo
 2. `ultimaPartita` – risultato e marcatori
-3. `ultimaDiretta` – ID del video YouTube dell'ultima partita in casa
+3. `ultimoVlog` – ID del video YouTube dell'ultimo vlog (le dirette sono nascoste e non vanno sul sito)
 4. `calendario`, `classifica`, `marcatori`, `assist` – da Tuttocampo
 5. `riepilogo` – posizione, punti, vittorie, gol fatti
 
