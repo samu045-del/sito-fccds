@@ -4,33 +4,33 @@
   Questo è l'unico file da modificare ogni settimana.
   Dopo ogni partita aggiorna: prossimaPartita, ultimaPartita, calendario, classifica, marcatori.
   Fonte classifica e marcatori: Tuttocampo (Terza Categoria Roma, Girone A).
-  Ultimo aggiornamento: 30 novembre 2026, dopo la 7ª giornata (FC CDS – Pro Calcio Cerveteri 0-0).
+  Ultimo aggiornamento: 7 dicembre 2026, dopo l'8ª giornata (F.C. Palombara – FC CDS 0-3).
 */
 window.CDS = {
-  aggiornato: "30 novembre 2026",
-  giornataClassifica: 7,
+  aggiornato: "7 dicembre 2026",
+  giornataClassifica: 8,
   giornataInCorso: false, // metti false quando sono state giocate tutte le partite della giornata
 
   prossimaPartita: {
-    giornata: "G8",
-    data: "2026-12-06T15:00:00+01:00",
-    etichettaData: "Domenica 6 dicembre 2026 · ore 15:00",
-    casa: "F.C. Palombara",
+    giornata: "G9",
+    data: "2026-12-13T15:00:00+01:00",
+    etichettaData: "Domenica 13 dicembre 2026 · ore 15:00",
+    casa: "Black Lions",
     trasferta: "FC CDS",
     inCasa: false,
-    campo: "Stadio Giovanni Torlonia (sintetico), Palombara Sabina",
-    linkMappa: "https://www.google.com/maps/search/?api=1&query=Stadio%20Giovanni%20Torlonia%2C%20Palombara%20Sabina"
+    campo: "Stadio Massimiliano Vergari \"A\" (sintetico), Bracciano",
+    linkMappa: "https://www.google.com/maps/search/?api=1&query=Stadio%20Massimiliano%20Vergari%2C%20Bracciano"
   },
 
   ultimaPartita: {
-    giornata: "G7",
-    etichettaData: "Sabato 28 novembre 2026",
-    casa: "FC CDS",
-    trasferta: "Pro Calcio Cerveteri",
+    giornata: "G8",
+    etichettaData: "Domenica 6 dicembre 2026",
+    casa: "F.C. Palombara",
+    trasferta: "FC CDS",
     golCasa: 0,
-    golTrasferta: 0,
-    esito: "N",
-    marcatoriCDS: []
+    golTrasferta: 3,
+    esito: "V",
+    marcatoriCDS: ["Picci (2, 1 su rigore)", "Dileo"]
   },
 
   // Campo di casa (usato in home, Il Club e Contatti)
@@ -73,7 +73,7 @@ window.CDS = {
     video: "https://www.youtube.com/@FootballClub-CDS/videos"
   },
 
-  riepilogo: { posizione: "3°", punti: 14, vittorie: "3/4", golFatti: 20, golSubiti: 9 },
+  riepilogo: { posizione: "2°", punti: 17, vittorie: "3/4", golFatti: 23, golSubiti: 9 },
 
   // Nomi corti usati solo nel calendario (in classifica resta il nome completo)
   nomiBrevi: {
@@ -94,8 +94,8 @@ window.CDS = {
     { g: "G5", data: "Sab 14 nov · 18:00", casa: "FC CDS", trasferta: "Real Roma Nord", ris: "2-2", stato: "N" },
     { g: "G6", data: "Dom 22 nov · 11:00", casa: "Pol. Pian Due Torri", trasferta: "FC CDS", ris: "0-4", stato: "V" },
     { g: "G7", data: "Sab 28 nov · 18:00", casa: "FC CDS", trasferta: "Pro Calcio Cerveteri", ris: "0-0", stato: "N" },
-    { g: "G8", data: "Dom 6 dic · 15:00", casa: "F.C. Palombara", trasferta: "FC CDS", stato: "prossima" },
-    { g: "G9", data: "Dom 13 dic · 15:00", casa: "Black Lions", trasferta: "FC CDS" },
+    { g: "G8", data: "Dom 6 dic · 15:00", casa: "F.C. Palombara", trasferta: "FC CDS", ris: "0-3", stato: "V" },
+    { g: "G9", data: "Dom 13 dic · 15:00", casa: "Black Lions", trasferta: "FC CDS", stato: "prossima" },
     { g: "G10", data: "Sab 19 dic · 18:00", casa: "FC CDS", trasferta: "Academy Monti della Tolfa" },
     { g: "G11", data: "Dom 10 gen · 15:00", casa: "Delta Calcio", trasferta: "FC CDS" },
     { g: "G12", data: "Sab 16 gen · 18:00", casa: "FC CDS", trasferta: "Vigor Mellis" },
@@ -107,21 +107,21 @@ window.CDS = {
   // squadra, punti, giocate, vinte, pari, perse, gol fatti, gol subiti, differenza
   // ordine: punti, poi differenza reti, poi gol fatti
   classifica: [
-    ["Academy Monti della Tolfa",  16,  6,  5,  1,  0,  20,  9,  11],
-    ["Pro Calcio Cerveteri",  15,  7,  4,  3,  0,  21,  10,  11],
-    ["FC CDS",  14,  6,  4,  2,  0,  20,  9,  11],
+    ["Pro Calcio Cerveteri",  18,  8,  5,  3,  0,  25,  12,  13],
+    ["FC CDS",  17,  7,  5,  2,  0,  23,  9,  14],
+    ["Academy Monti della Tolfa",  16,  7,  5,  1,  1,  22,  12,  10],
+    ["Real Roma Nord",  15,  8,  4,  3,  1,  24,  10,  14],
+    ["DLF Youth Academy",  14,  7,  4,  2,  1,  28,  15,  13],
     ["Tusker Roma",  13,  7,  4,  1,  2,  18,  9,  9],
-    ["Real Roma Nord",  12,  7,  3,  3,  1,  15,  10,  5],
-    ["DLF Youth Academy",  11,  6,  3,  2,  1,  25,  13,  12],
-    ["F.C. Palombara",  11,  7,  3,  2,  2,  15,  13,  2],
-    ["Atletico",  10,  7,  3,  1,  3,  16,  15,  1],
-    ["Amatori Allumiere 1983",  9,  7,  3,  0,  4,  20,  18,  2],
-    ["Palmarola Club",  7,  7,  2,  1,  4,  16,  20,  -4],
-    ["GDZ Campagnano",  6,  6,  2,  0,  4,  12,  17,  -5],
-    ["Pol. Pian Due Torri",  6,  7,  2,  0,  5,  9,  17,  -8],
-    ["Vigor Mellis",  5,  6,  1,  2,  3,  10,  13,  -3],
-    ["Black Lions",  3,  6,  1,  0,  5,  4,  20,  -16],
-    ["Delta Calcio",  0,  6,  0,  0,  6,  3,  31,  -28]
+    ["Atletico",  11,  8,  3,  2,  3,  17,  16,  1],
+    ["F.C. Palombara",  11,  8,  3,  2,  3,  15,  16,  -1],
+    ["Amatori Allumiere 1983",  9,  8,  3,  0,  5,  22,  21,  1],
+    ["GDZ Campagnano",  9,  7,  3,  0,  4,  17,  18,  -1],
+    ["Pol. Pian Due Torri",  9,  8,  3,  0,  5,  12,  19,  -7],
+    ["Palmarola Club",  7,  8,  2,  1,  5,  17,  25,  -8],
+    ["Vigor Mellis",  6,  7,  1,  3,  3,  11,  14,  -3],
+    ["Black Lions",  3,  7,  1,  0,  6,  6,  24,  -18],
+    ["Delta Calcio",  0,  7,  0,  0,  7,  3,  40,  -37]
   ],
 
   marcatori: [
