@@ -72,7 +72,7 @@ window.CDS = {
   galleria: [
     {
       giornata: "G7", titolo: "FC CDS – Pro Calcio Cerveteri 0-0", data: "Sabato 28 novembre 2026",
-      cartella: "g7", credito: "",
+      cartella: "g7", credito: "D'Avino",
       foto: [
         ["zaf-2102", 1600, 1067], ["zaf-2118", 1067, 1600], ["zaf-2128", 1600, 1067], ["zaf-2134", 1600, 1067],
         ["zaf-2139", 1600, 1067], ["zaf-2149", 1600, 1066], ["zaf-2159", 1600, 1066], ["zaf-2190", 1600, 1067],
