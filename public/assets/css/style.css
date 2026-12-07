@@ -105,7 +105,9 @@ h1,h2,h3{margin:0}
 .video .head{padding:22px 30px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .video .head span{color:var(--soft2);font-size:14px}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#071739 url(../img/squadra.jpg) center 72%/cover;color:#fff;width:100%;font:inherit}
-.yt::before{content:"";position:absolute;inset:0;background:rgba(7,23,57,.45)}
+.yt::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(7,23,57,.6),rgba(7,23,57,.1) 45%)}
+.yt .yt-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.yt .play,.yt .note{z-index:2}
 .yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
 .yt .note{position:absolute;left:20px;bottom:16px;right:20px;font-size:12px;text-align:left;color:var(--soft)}
 .yt-frame{width:100%;height:auto;aspect-ratio:16/9;border:0;display:block}
