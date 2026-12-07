@@ -16,7 +16,7 @@
   /* ---------- Header e footer ---------- */
   var links = [
     ['index.html', 'Home', 'home'], ['squadra.html', 'Squadra', 'squadra'],
-    ['calendario.html', 'Calendario & Classifica', 'calendario'], /* ['club.html', 'Il Club', 'club'], nascosto finché non ci sono i testi */
+    ['calendario.html', 'Calendario & Classifica', 'calendario'], ['foto.html', 'Foto', 'foto'], /* ['club.html', 'Il Club', 'club'], nascosto finché non ci sono i testi */
     ['partner.html', 'Partner', 'partner'], ['contatti.html', 'Contatti', 'contatti'], ['gioca.html', 'Gioca', 'gioca']
   ];
   var h = $('#site-header');
@@ -204,6 +204,75 @@
     var bars = function (list, key) { var mx = Math.max.apply(null, list.map(function (x) { return x[key]; })); return list.map(function (x) { return '<li><span class="n">' + esc(x.nome) + '</span><span class="b"><i style="width:' + Math.round(x[key] / mx * 100) + '%"></i></span><span class="v">' + x[key] + '</span></li>'; }).join(''); };
     $('#scorers').innerHTML = bars(D.marcatori.slice(1), 'gol');
     $('#assists').innerHTML = bars(D.assist, 'n');
+  }
+
+
+  /* ---------- FOTO: visualizzatore a schermo intero ---------- */
+  var fotoSrc = function (a, f, mini) { return 'assets/img/foto/' + encodeURIComponent(a.cartella) + '/' + encodeURIComponent(f[0]) + (mini ? '-m' : '') + '.jpg'; };
+  var fotoAlt = function (a, i) { return 'Foto ' + (i + 1) + ' di ' + a.foto.length + ': ' + a.titolo; };
+  var lightbox = function (items, start, opener) {
+    var i = start, box = document.createElement('div'), x0 = null;
+    box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Foto a schermo intero');
+    box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button class="lb-x" type="button" aria-label="Chiudi">&times;</button>' +
+      '<button class="lb-p" type="button" aria-label="Foto precedente">&#8249;</button><button class="lb-n" type="button" aria-label="Foto successiva">&#8250;</button>';
+    var img = $('img', box), cap = $('figcaption', box);
+    var show = function () {
+      var it = items[i];
+      img.src = it.src; img.alt = it.alt; img.width = it.w; img.height = it.h;
+      cap.textContent = (i + 1) + ' / ' + items.length + ' · ' + it.cap;
+      [items[(i + 1) % items.length], items[(i - 1 + items.length) % items.length]].forEach(function (n) { new Image().src = n.src; });
+    };
+    var go = function (d) { i = (i + d + items.length) % items.length; show(); };
+    var close = function () { document.removeEventListener('keydown', key); box.remove(); document.documentElement.style.overflow = ''; if (opener) opener.focus(); };
+    var key = function (e) {
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'Tab') { var b = box.querySelectorAll('button'), f = b[0], l = b[b.length - 1]; if (e.shiftKey && document.activeElement === f) { e.preventDefault(); l.focus(); } else if (!e.shiftKey && document.activeElement === l) { e.preventDefault(); f.focus(); } }
+    };
+    $('.lb-x', box).addEventListener('click', close);
+    $('.lb-p', box).addEventListener('click', function () { go(-1); });
+    $('.lb-n', box).addEventListener('click', function () { go(1); });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') close(); });
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); x0 = null; });
+    if (items.length < 2) { $('.lb-p', box).hidden = true; $('.lb-n', box).hidden = true; }
+    document.addEventListener('keydown', key);
+    document.body.appendChild(box); document.documentElement.style.overflow = 'hidden';
+    show(); $('.lb-x', box).focus();
+  };
+  var fotoItems = function (list) { return list.map(function (p) { return { src: fotoSrc(p.a, p.f), w: p.f[1], h: p.f[2], alt: fotoAlt(p.a, p.i), cap: p.a.titolo + (p.a.credito ? ' · Foto: ' + p.a.credito : '') }; }); };
+  var fotoTile = function (p, n) {
+    var ar = p.f[1] / p.f[2];
+    return '<button type="button" class="ph" data-n="' + n + '" style="--ar:' + ar.toFixed(3) + '"><img src="' + fotoSrc(p.a, p.f, true) + '" alt="' + esc(fotoAlt(p.a, p.i)) + '" width="' + p.f[1] + '" height="' + p.f[2] + '" loading="lazy" decoding="async"></button>';
+  };
+  var fotoBind = function (root, list) {
+    var items = fotoItems(list);
+    root.addEventListener('click', function (e) { var b = e.target.closest('.ph'); if (b) lightbox(items, +b.getAttribute('data-n'), b); });
+  };
+  var G = (D.galleria || []).filter(function (a) { return a.foto && a.foto.length; });
+
+  if (page === 'foto') {
+    var albums = $('#albums');
+    if (!G.length) albums.innerHTML = '<p>Le foto arrivano presto.</p>';
+    else albums.innerHTML = G.map(function (a, k) {
+      return '<section class="album" id="' + esc(a.cartella) + '" aria-labelledby="h-' + k + '"><div class="sec-h"><h2 id="h-' + k + '">' + esc(a.titolo) + '</h2><span>' + esc((a.giornata ? a.giornata + ' · ' : '') + a.data).toUpperCase() + '</span></div>' +
+        '<div class="ph-grid">' + a.foto.map(function (f, i) { return fotoTile({ a: a, f: f, i: i }, i); }).join('') + '</div>' +
+        (a.credito ? '<p class="src">Foto: ' + esc(a.credito) + '</p>' : '') + '</section>';
+    }).join('');
+    $('#stats-foto').innerHTML = '<div><b>' + G.reduce(function (s, a) { return s + a.foto.length; }, 0) + '</b><span>FOTO</span></div><div><b>' + G.length + '</b><span>PARTITE</span></div>';
+    G.forEach(function (a) { fotoBind($('#' + CSS.escape(a.cartella) + ' .ph-grid'), a.foto.map(function (f, i) { return { a: a, f: f, i: i }; })); });
+  }
+
+  if (page === 'home' && G.length && $('#foto-home')) {
+    var pool = [];
+    G.forEach(function (a) { a.foto.forEach(function (f, i) { if (f[1] > f[2]) pool.push({ a: a, f: f, i: i }); }); });
+    for (var s = pool.length - 1; s > 0; s--) { var r = Math.floor(Math.random() * (s + 1)), tmp = pool[s]; pool[s] = pool[r]; pool[r] = tmp; }
+    pool = pool.slice(0, 6);
+    var fh = $('#foto-home');
+    fh.hidden = false;
+    fh.innerHTML = '<div class="head"><h2 class="kicker">Dal campo</h2><a href="foto.html">Tutte le foto <span aria-hidden="true">→</span></a></div>' +
+      '<div class="ph-strip">' + pool.map(function (p, n) { return '<button type="button" class="ph" data-n="' + n + '"><img src="' + fotoSrc(p.a, p.f, true) + '" alt="' + esc(fotoAlt(p.a, p.i)) + '" width="' + p.f[1] + '" height="' + p.f[2] + '" loading="lazy" decoding="async"></button>'; }).join('') + '</div>';
+    fotoBind($('.ph-strip', fh), pool);
   }
 
   /* ---------- CAMPO DI CASA (Club e Contatti) ---------- */

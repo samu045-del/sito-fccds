@@ -67,6 +67,43 @@ window.CDS = {
     incorporabile: true
   },
 
+  // Foto (pagina Foto + striscia in home). File in assets/img/foto/<cartella>/: nome.jpg (grande) e nome-m.jpg (miniatura).
+  // Ogni foto: [nome file senza .jpg, larghezza, altezza]. Album più recente in alto. credito vuoto = non mostrato.
+  galleria: [
+    {
+      giornata: "G7", titolo: "FC CDS – Pro Calcio Cerveteri 0-0", data: "Sabato 28 novembre 2026",
+      cartella: "g7", credito: "",
+      foto: [
+        ["zaf-2102", 1600, 1067], ["zaf-2118", 1067, 1600], ["zaf-2128", 1600, 1067], ["zaf-2134", 1600, 1067],
+        ["zaf-2139", 1600, 1067], ["zaf-2149", 1600, 1066], ["zaf-2159", 1600, 1066], ["zaf-2190", 1600, 1067],
+        ["zaf-2193", 1600, 1067], ["zaf-2206", 1600, 1067], ["zaf-2266", 1600, 1067], ["zaf-2274", 1600, 1067],
+        ["zaf-2281", 1600, 1067], ["zaf-2302", 1600, 1067], ["zaf-2327", 1600, 1067], ["zaf-2332", 1600, 1067],
+        ["zaf-2365", 1600, 1067], ["zaf-2391", 1600, 1067], ["zaf-2409", 1600, 1066], ["zaf-2443", 1600, 1067],
+        ["zaf-2471", 1600, 1067], ["zaf-2479", 1600, 1067], ["zaf-2498", 1600, 1067], ["zaf-2509", 1600, 1067],
+        ["zaf-2579", 1600, 1066], ["zaf-2622", 1600, 1066], ["zaf-2626", 1600, 1067], ["zaf-2644", 1600, 1067],
+        ["zaf-2731", 1600, 1066], ["zaf-2762", 1600, 1067], ["zaf-2818", 1600, 1066], ["zaf-2845", 1600, 1067],
+        ["zaf-2888", 1600, 1067], ["zaf-2926", 1600, 1067], ["zaf-2958", 1600, 1067], ["zaf-2983", 1600, 1067],
+        ["zaf-3014", 1600, 1067], ["zaf-3077", 1600, 1067]
+      ]
+    },
+    {
+      giornata: "G6", titolo: "Pol. Pian Due Torri – FC CDS 0-4", data: "Domenica 22 novembre 2026",
+      cartella: "g6", credito: "D'Avino",
+      foto: [
+        ["vda-4073", 1600, 1067], ["vda-8092", 1600, 1068], ["vda-8094", 1600, 1067], ["vda-8112", 1600, 1068],
+        ["vda-8127", 1600, 1067], ["vda-8161", 1600, 1068], ["vda-8171", 1600, 1067], ["vda-8212", 1600, 1067],
+        ["vda-8254", 1600, 1067], ["vda-8265", 1600, 1068], ["vda-8287", 1600, 1066], ["vda-8304-2", 1600, 1067],
+        ["vda-8352", 1600, 1067], ["vda-8357", 1600, 1067], ["vda-8367", 1600, 1067], ["vda-8415", 1600, 1068],
+        ["vda-8475", 1600, 1067], ["vda-8488", 1600, 1067], ["vda-8506", 1600, 1068], ["vda-8536", 1600, 1067],
+        ["vda-8547", 1600, 1067], ["vda-8559", 1600, 1066], ["vda-8587", 1600, 1067], ["vda-8640", 1600, 1067],
+        ["vda-8690", 1600, 1067], ["vda-8702", 1600, 1067], ["vda-8710", 1600, 1067], ["vda-8717", 1600, 1067],
+        ["vda-8728", 1600, 1067], ["vda-8761", 1600, 1067], ["vda-8773", 1600, 1067], ["vda-8854", 1600, 1067],
+        ["vda-8884", 1600, 1067], ["vda-8955", 1600, 1067], ["vda-8983", 1600, 1067], ["vda-9050", 1600, 1066],
+        ["vda-9051", 1600, 1067]
+      ]
+    }
+  ],
+
   // Canale YouTube (vlog)
   youtube: {
     canale: "https://www.youtube.com/@FootballClub-CDS",
@@ -125,9 +162,9 @@ window.CDS = {
   ],
 
   marcatori: [
-    { nome: "Picci", gol: 13, nota: "2 su rigore" },
+    { nome: "Picci", gol: 15, nota: "3 su rigore" },
+    { nome: "Dileo", gol: 3 },
     { nome: "Mercurio", gol: 2 },
-    { nome: "Dileo", gol: 2 },
     { nome: "Biraschi", gol: 1 },
     { nome: "Mollo", gol: 1 },
     { nome: "Sanseverino", gol: 1 }
@@ -168,9 +205,9 @@ window.CDS = {
     { nome: "Gabriele", cognome: "Timpano", ruolo: "CEN", foto: "timpano-gabriele-2.jpg" },
 
     { nome: "Alessio", cognome: "Di Fabrizio", ruolo: "ATT", foto: "difabrizio-alessio-2.jpg" },
-    { nome: "Gianmarco", cognome: "Dileo", ruolo: "ATT", foto: "dileo-gianmarco.jpg", gol: 2 },
+    { nome: "Gianmarco", cognome: "Dileo", ruolo: "ATT", foto: "dileo-gianmarco.jpg", gol: 3 },
     { nome: "Francesco", cognome: "Mercurio", ruolo: "ATT", foto: "mercurio-francesco.jpg", gol: 2, assist: 1, compleanno: "21-01" },
-    { nome: "Antonio Giulio", cognome: "Picci", ruolo: "ATT", foto: "picci-antonio-2.jpg", gol: 13, compleanno: "19-08" },
+    { nome: "Antonio Giulio", cognome: "Picci", ruolo: "ATT", foto: "picci-antonio-2.jpg", gol: 15, compleanno: "19-08" },
     { nome: "Gianluca", cognome: "Raho", ruolo: "ATT", foto: "raho-gianluca.jpg", compleanno: "07-04" },
     { nome: "Dario", cognome: "Stragapede", ruolo: "ATT", foto: "stragapede-dario.jpg" },
     { nome: "Andrea", cognome: "Ferro", ruolo: "ATT", foto: "ferro-andrea.jpg", assist: 1 }
