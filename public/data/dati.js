@@ -206,7 +206,7 @@ window.CDS = {
     { nome: "Gabriele", cognome: "Timpano", ruolo: "CEN", foto: "timpano-gabriele-2.jpg" },
     { nome: "Williams Joslin", cognome: "Nzondo Tsamba", ruolo: "CEN", foto: "nzondo-williams.jpg", compleanno: "01-03" },
 
-    { nome: "Alessio", cognome: "Di Fabrizio", ruolo: "ATT", foto: "difabrizio-alessio-2.jpg", compleanno: "29-07" },
+    { nome: "Lorenzo", cognome: "Di Fabrizio", ruolo: "ATT", foto: "difabrizio-alessio-2.jpg", compleanno: "29-07" },
     { nome: "Gianmarco", cognome: "Dileo", ruolo: "ATT", foto: "dileo-gianmarco.jpg", gol: 3 },
     { nome: "Francesco", cognome: "Mercurio", ruolo: "ATT", foto: "mercurio-francesco.jpg", gol: 2, assist: 1, compleanno: "21-01" },
     { nome: "Antonio Giulio", cognome: "Picci", ruolo: "ATT", foto: "picci-antonio-2.jpg", gol: 15, compleanno: "19-08" },
