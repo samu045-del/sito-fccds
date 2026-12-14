@@ -30,7 +30,7 @@ window.CDS = {
     golCasa: 0,
     golTrasferta: 6,
     esito: "V",
-    marcatoriCDS: ["Picci (3, 2 su rigore)", "Nzondo Tsamba", "Testi", "Mercurio"]
+    marcatoriCDS: ["Picci (3)", "Nzondo Tsamba", "Testi", "Mercurio"]
   },
 
   // Campo di casa (usato in home, Il Club e Contatti)
@@ -162,7 +162,7 @@ window.CDS = {
   ],
 
   marcatori: [
-    { nome: "Picci", gol: 18, nota: "5 su rigore" },
+    { nome: "Picci", gol: 18 },
     { nome: "Dileo", gol: 3 },
     { nome: "Mercurio", gol: 3 },
     { nome: "Biraschi", gol: 1 },
