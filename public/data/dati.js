@@ -4,33 +4,33 @@
   Questo è l'unico file da modificare ogni settimana.
   Dopo ogni partita aggiorna: prossimaPartita, ultimaPartita, calendario, classifica, marcatori.
   Fonte classifica e marcatori: Tuttocampo (Terza Categoria Roma, Girone A).
-  Ultimo aggiornamento: 7 dicembre 2026, dopo l'8ª giornata (F.C. Palombara – FC CDS 0-3).
+  Ultimo aggiornamento: 14 dicembre 2026, dopo la 9ª giornata (Black Lions – FC CDS 0-6).
 */
 window.CDS = {
-  aggiornato: "7 dicembre 2026",
-  giornataClassifica: 8,
+  aggiornato: "14 dicembre 2026",
+  giornataClassifica: 9,
   giornataInCorso: false, // metti false quando sono state giocate tutte le partite della giornata
 
   prossimaPartita: {
-    giornata: "G9",
-    data: "2026-12-13T15:00:00+01:00",
-    etichettaData: "Domenica 13 dicembre 2026 · ore 15:00",
-    casa: "Black Lions",
-    trasferta: "FC CDS",
-    inCasa: false,
-    campo: "Stadio Massimiliano Vergari \"A\" (sintetico), Bracciano",
-    linkMappa: "https://www.google.com/maps/search/?api=1&query=Stadio%20Massimiliano%20Vergari%2C%20Bracciano"
+    giornata: "G10",
+    data: "2026-12-19T18:00:00+01:00",
+    etichettaData: "Sabato 19 dicembre 2026 · ore 18:00",
+    casa: "FC CDS",
+    trasferta: "Academy Monti della Tolfa",
+    inCasa: true,
+    campo: "Centro Sportivo Dabliu Eur",
+    linkMappa: "https://www.google.com/maps/search/?api=1&query=Dabliu%20Eur%20Sport%20Club%2C%20Viale%20Egeo%2098%2C%20Roma"
   },
 
   ultimaPartita: {
-    giornata: "G8",
-    etichettaData: "Domenica 6 dicembre 2026",
-    casa: "F.C. Palombara",
+    giornata: "G9",
+    etichettaData: "Domenica 13 dicembre 2026",
+    casa: "Black Lions",
     trasferta: "FC CDS",
     golCasa: 0,
-    golTrasferta: 3,
+    golTrasferta: 6,
     esito: "V",
-    marcatoriCDS: ["Picci (2, 1 su rigore)", "Dileo"]
+    marcatoriCDS: ["Picci (3, 2 su rigore)", "Nzondo Tsamba", "Testi", "Mercurio"]
   },
 
   // Campo di casa (usato in home, Il Club e Contatti)
@@ -110,7 +110,7 @@ window.CDS = {
     video: "https://www.youtube.com/@FootballClub-CDS/videos"
   },
 
-  riepilogo: { posizione: "2°", punti: 17, vittorie: "3/4", golFatti: 23, golSubiti: 9 },
+  riepilogo: { posizione: "1°", punti: 20, vittorie: "3/4", golFatti: 29, golSubiti: 9 },
 
   // Nomi corti usati solo nel calendario (in classifica resta il nome completo)
   nomiBrevi: {
@@ -132,8 +132,8 @@ window.CDS = {
     { g: "G6", data: "Dom 22 nov · 11:00", casa: "Pol. Pian Due Torri", trasferta: "FC CDS", ris: "0-4", stato: "V" },
     { g: "G7", data: "Sab 28 nov · 18:00", casa: "FC CDS", trasferta: "Pro Calcio Cerveteri", ris: "0-0", stato: "N" },
     { g: "G8", data: "Dom 6 dic · 15:00", casa: "F.C. Palombara", trasferta: "FC CDS", ris: "0-3", stato: "V" },
-    { g: "G9", data: "Dom 13 dic · 15:00", casa: "Black Lions", trasferta: "FC CDS", stato: "prossima" },
-    { g: "G10", data: "Sab 19 dic · 18:00", casa: "FC CDS", trasferta: "Academy Monti della Tolfa" },
+    { g: "G9", data: "Dom 13 dic · 15:00", casa: "Black Lions", trasferta: "FC CDS", ris: "0-6", stato: "V" },
+    { g: "G10", data: "Sab 19 dic · 18:00", casa: "FC CDS", trasferta: "Academy Monti della Tolfa", stato: "prossima" },
     { g: "G11", data: "Dom 10 gen · 15:00", casa: "Delta Calcio", trasferta: "FC CDS" },
     { g: "G12", data: "Sab 16 gen · 18:00", casa: "FC CDS", trasferta: "Vigor Mellis" },
     { g: "G13", data: "Dom 24 gen · 15:00", casa: "GDZ Campagnano", trasferta: "FC CDS" },
@@ -144,34 +144,36 @@ window.CDS = {
   // squadra, punti, giocate, vinte, pari, perse, gol fatti, gol subiti, differenza
   // ordine: punti, poi differenza reti, poi gol fatti
   classifica: [
-    ["Pro Calcio Cerveteri",  18,  8,  5,  3,  0,  25,  12,  13],
-    ["FC CDS",  17,  7,  5,  2,  0,  23,  9,  14],
-    ["Academy Monti della Tolfa",  16,  7,  5,  1,  1,  22,  12,  10],
-    ["Real Roma Nord",  15,  8,  4,  3,  1,  24,  10,  14],
-    ["DLF Youth Academy",  14,  7,  4,  2,  1,  28,  15,  13],
-    ["Tusker Roma",  13,  7,  4,  1,  2,  18,  9,  9],
-    ["Atletico",  11,  8,  3,  2,  3,  17,  16,  1],
+    ["FC CDS",  20,  8,  6,  2,  0,  29,  9,  20],
+    ["Academy Monti della Tolfa",  19,  8,  6,  1,  1,  26,  12,  14],
+    ["Real Roma Nord",  18,  9,  5,  3,  1,  26,  10,  16],
+    ["Pro Calcio Cerveteri",  18,  9,  5,  3,  1,  25,  16,  9],
+    ["DLF Youth Academy",  17,  8,  5,  2,  1,  32,  16,  16],
+    ["Tusker Roma",  16,  8,  5,  1,  2,  23,  9,  14],
+    ["Atletico",  14,  9,  4,  2,  3,  19,  16,  3],
+    ["Pol. Pian Due Torri",  12,  9,  4,  0,  5,  14,  20,  -6],
     ["F.C. Palombara",  11,  8,  3,  2,  3,  15,  16,  -1],
-    ["Amatori Allumiere 1983",  9,  8,  3,  0,  5,  22,  21,  1],
-    ["GDZ Campagnano",  9,  7,  3,  0,  4,  17,  18,  -1],
-    ["Pol. Pian Due Torri",  9,  8,  3,  0,  5,  12,  19,  -7],
-    ["Palmarola Club",  7,  8,  2,  1,  5,  17,  25,  -8],
-    ["Vigor Mellis",  6,  7,  1,  3,  3,  11,  14,  -3],
-    ["Black Lions",  3,  7,  1,  0,  6,  6,  24,  -18],
-    ["Delta Calcio",  0,  7,  0,  0,  7,  3,  40,  -37]
+    ["GDZ Campagnano",  9,  8,  3,  0,  5,  17,  20,  -3],
+    ["Amatori Allumiere 1983",  9,  9,  3,  0,  6,  22,  26,  -4],
+    ["Palmarola Club",  7,  9,  2,  1,  6,  18,  29,  -11],
+    ["Vigor Mellis",  6,  8,  1,  3,  4,  11,  16,  -5],
+    ["Black Lions",  3,  8,  1,  0,  7,  6,  30,  -24],
+    ["Delta Calcio",  0,  8,  0,  0,  8,  4,  42,  -38]
   ],
 
   marcatori: [
-    { nome: "Picci", gol: 15, nota: "3 su rigore" },
+    { nome: "Picci", gol: 18, nota: "5 su rigore" },
     { nome: "Dileo", gol: 3 },
-    { nome: "Mercurio", gol: 2 },
+    { nome: "Mercurio", gol: 3 },
     { nome: "Biraschi", gol: 1 },
     { nome: "Mollo", gol: 1 },
-    { nome: "Sanseverino", gol: 1 }
+    { nome: "Sanseverino", gol: 1 },
+    { nome: "Nzondo Tsamba", gol: 1 },
+    { nome: "Testi", gol: 1 }
   ],
   assist: [
     { nome: "Sanseverino", n: 3 },
-    { nome: "Mercurio", n: 1 },
+    { nome: "Mercurio", n: 2 },
     { nome: "Mollo", n: 1 },
     { nome: "Carice", n: 1 },
     { nome: "Ferro", n: 1 },
@@ -202,14 +204,14 @@ window.CDS = {
     { nome: "Damiano", cognome: "Perugini", ruolo: "CEN", foto: "perugini-damiano.jpg", compleanno: "04-11" },
     { nome: "Simone", cognome: "Sanseverino", ruolo: "CEN", foto: "sanseverino-simone.jpg", gol: 1, assist: 3, compleanno: "12-04" },
     { nome: "Salvatore", cognome: "Scopelliti", ruolo: "CEN", foto: "scopelliti-salvatore.jpg", compleanno: "07-08" },
-    { nome: "Diego", cognome: "Testi", ruolo: "CEN", foto: "testi-diego.jpg", compleanno: "27-07" },
+    { nome: "Diego", cognome: "Testi", ruolo: "CEN", foto: "testi-diego.jpg", gol: 1, compleanno: "27-07" },
     { nome: "Gabriele", cognome: "Timpano", ruolo: "CEN", foto: "timpano-gabriele-2.jpg" },
-    { nome: "Williams Joslin", cognome: "Nzondo Tsamba", ruolo: "CEN", foto: "nzondo-williams.jpg", compleanno: "01-03" },
+    { nome: "Williams Joslin", cognome: "Nzondo Tsamba", ruolo: "CEN", foto: "nzondo-williams.jpg", gol: 1, compleanno: "01-03" },
 
     { nome: "Lorenzo", cognome: "Di Fabrizio", ruolo: "ATT", foto: "difabrizio-alessio-2.jpg", compleanno: "29-07" },
     { nome: "Gianmarco", cognome: "Dileo", ruolo: "ATT", foto: "dileo-gianmarco.jpg", gol: 3 },
-    { nome: "Francesco", cognome: "Mercurio", ruolo: "ATT", foto: "mercurio-francesco.jpg", gol: 2, assist: 1, compleanno: "21-01" },
-    { nome: "Antonio Giulio", cognome: "Picci", ruolo: "ATT", foto: "picci-antonio-2.jpg", gol: 15, compleanno: "19-08" },
+    { nome: "Francesco", cognome: "Mercurio", ruolo: "ATT", foto: "mercurio-francesco.jpg", gol: 3, assist: 2, compleanno: "21-01" },
+    { nome: "Antonio Giulio", cognome: "Picci", ruolo: "ATT", foto: "picci-antonio-2.jpg", gol: 18, compleanno: "19-08" },
     { nome: "Gianluca", cognome: "Raho", ruolo: "ATT", foto: "raho-gianluca.jpg", compleanno: "07-04" },
     { nome: "Dario", cognome: "Stragapede", ruolo: "ATT", foto: "stragapede-dario.jpg" },
     { nome: "Andrea", cognome: "Ferro", ruolo: "ATT", foto: "ferro-andrea.jpg", assist: 1, compleanno: "20-11" }
